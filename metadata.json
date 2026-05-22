@@ -1,0 +1,7 @@
+{
+  "name": "NCC Unit Portal",
+  "description": "A comprehensive portal for college NCC units featuring enrollment forms, event tracking, and informational resources for prospective cadets.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

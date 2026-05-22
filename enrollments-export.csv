@@ -1,0 +1,6 @@
+ID,Full Name,Email,Phone,College ID,NCC Year,Regimental No,Status,Created At
+"test-enroll-1773328829656","Test Cadet","test@example.com","1234567890","TEST001","1st Year","TEST/001","pending","2026-03-12 15:20:29"
+"test-1773035031692","Test Student","test@student.edu","9876543210","COL123","1st Year","REG1773035031692","approved","2026-03-09 05:43:51"
+"enroll-001","John Doe","john@student.edu","9876543210","COL2024001","1st Year","MH/2024/001","approved","2026-03-08 19:19:26"
+"enroll-002","Jane Smith","jane@student.edu","9876543211","COL2024002","2nd Year","MH/2024/002","approved","2026-03-08 19:19:26"
+"enroll-003","Rahul Kumar","rahul@student.edu","9876543212","COL2024003","3rd Year","MH/2024/003","rejected","2026-03-08 19:19:26"

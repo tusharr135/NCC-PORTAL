@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Approval/Rejection Emails</title>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 { color: #333; text-align: center; }
+        .config {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+        .config-item {
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        .test-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f0f0f0;
+            border-radius: 10px;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-approve {
+            background: #28a745;
+            color: white;
+        }
+        .btn-approve:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        .btn-reject {
+            background: #dc3545;
+            color: white;
+        }
+        .btn-reject:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .log {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+        .log-success { color: #4dff88; }
+        .log-error { color: #ff6b6b; }
+        .log-info { color: #4fc3f7; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📧 Test Approval/Rejection Emails</h1>
+        
+        <div class="config">
+            <h3>EmailJS Configuration</h3>
+            <div class="config-item">Service ID: <strong>service_hflkxkb</strong></div>
+            <div class="config-item">Public Key: <strong>lIhnidZwid7gdhvaO</strong></div>
+            <div class="config-item">Approval Template: <strong>template_m03y8pp</strong></div>
+            <div class="config-item">Rejection Template: <strong>template_fqva8at</strong></div>
+        </div>
+
+        <div class="test-section">
+            <h3>Test Email Details</h3>
+            
+            <label>Cadet Email Address:</label>
+            <input type="email" id="cadetEmail" placeholder="cadet@example.com" required>
+            
+            <label>Cadet Name:</label>
+            <input type="text" id="cadetName" placeholder="John Doe" value="Test Cadet" required>
+            
+            <label>Regimental Number (for approval):</label>
+            <input type="text" id="regimentalNo" placeholder="NCC-2024-001" value="NCC-TEST-001">
+            
+            <button class="btn-approve" onclick="sendEmail('approved')">
+                ✅ Send Approval Email
+            </button>
+            
+            <button class="btn-reject" onclick="sendEmail('rejected')">
+                ❌ Send Rejection Email
+            </button>
+        </div>
+
+        <div class="log" id="log"></div>
+    </div>
+
+    <script>
+        const CONFIG = {
+            serviceId: 'service_hflkxkb',
+            userId: 'lIhnidZwid7gdhvaO',
+            approvalTemplate: 'template_m03y8pp',
+            rejectionTemplate: 'template_fqva8at'
+        };
+
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('log');
+            const time = new Date().toLocaleTimeString();
+            const className = type === 'error' ? 'log-error' : type === 'success' ? 'log-success' : 'log-info';
+            logDiv.innerHTML += `<div class="${className}">[${time}] ${message}</div>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+            console.log(message);
+        }
+
+        // Initialize EmailJS
+        log('🔧 Initializing EmailJS...', 'info');
+        try {
+            emailjs.init(CONFIG.userId);
+            log('✅ EmailJS initialized successfully', 'success');
+        } catch (error) {
+            log('❌ Failed to initialize EmailJS: ' + error.message, 'error');
+        }
+
+        async function sendEmail(status) {
+            const cadetEmail = document.getElementById('cadetEmail').value;
+            const cadetName = document.getElementById('cadetName').value;
+            const regimentalNo = document.getElementById('regimentalNo').value;
+
+            if (!cadetEmail || !cadetName) {
+                log('❌ Please fill in all required fields', 'error');
+                alert('Please enter cadet email and name');
+                return;
+            }
+
+            log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'info');
+            log(`🚀 Sending ${status.toUpperCase()} email...`, 'info');
+            log(`To: ${cadetEmail}`, 'info');
+            log(`Cadet: ${cadetName}`, 'info');
+
+            const templateId = status === 'approved' 
+                ? CONFIG.approvalTemplate 
+                : CONFIG.rejectionTemplate;
+
+            log(`Template: ${templateId}`, 'info');
+
+            const templateParams = {
+                to_email: cadetEmail,
+                to_name: cadetName,
+                cadet_name: cadetName,
+                regimental_no: regimentalNo || 'N/A',
+                status: status,
+                decision_date: new Date().toLocaleDateString('en-IN', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                })
+            };
+
+            log('Template Parameters:', 'info');
+            log(JSON.stringify(templateParams, null, 2), 'info');
+
+            // Disable buttons
+            document.querySelectorAll('button').forEach(btn => btn.disabled = true);
+
+            try {
+                log('📤 Sending via EmailJS...', 'info');
+                
+                const response = await emailjs.send(
+                    CONFIG.serviceId,
+                    templateId,
+                    templateParams,
+                    CONFIG.userId
+                );
+
+                log('✅ SUCCESS! Email sent', 'success');
+                log('Response Status: ' + response.status, 'success');
+                log('Response Text: ' + response.text, 'success');
+                log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'success');
+                
+                alert(`✅ ${status === 'approved' ? 'Approval' : 'Rejection'} email sent successfully!\nCheck ${cadetEmail}`);
+
+            } catch (error) {
+                log('❌ FAILED to send email', 'error');
+                log('Error: ' + (error.text || error.message), 'error');
+                log('Status: ' + error.status, 'error');
+                log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'error');
+                
+                if (error.status === 404) {
+                    log('⚠️ Template not found in EmailJS dashboard', 'error');
+                } else if (error.status === 401 || error.status === 403) {
+                    log('⚠️ Authentication failed - check your public key', 'error');
+                }
+                
+                alert('❌ Failed to send email. Check the log for details.');
+            } finally {
+                // Re-enable buttons
+                document.querySelectorAll('button').forEach(btn => btn.disabled = false);
+            }
+        }
+
+        log('✅ Ready to test! Enter cadet details and click a button', 'success');
+    </script>
+</body>
+</html>

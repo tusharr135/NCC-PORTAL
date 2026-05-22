@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test EmailJS Connection</title>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .status {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .config {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 EmailJS Connection Test</h1>
+        
+        <div class="config">
+            <strong>Your Configuration:</strong><br>
+            Service ID: service_hflkxkb<br>
+            User ID: lIhnidZwid7gdhvaO<br>
+            Template (Approval): template_m03y8pp<br>
+            Template (Rejection): template_fqva8at
+        </div>
+
+        <div>
+            <label><strong>Test Email Address:</strong></label>
+            <input type="email" id="testEmail" placeholder="Enter your email to receive test" value="">
+        </div>
+
+        <button onclick="testApprovalEmail()">📧 Test Approval Email</button>
+        <button onclick="testRejectionEmail()">📧 Test Rejection Email</button>
+
+        <div id="status"></div>
+    </div>
+
+    <script>
+        // Initialize EmailJS
+        emailjs.init('lIhnidZwid7gdhvaO');
+
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+
+        async function testApprovalEmail() {
+            const email = document.getElementById('testEmail').value;
+            if (!email) {
+                showStatus('❌ Please enter an email address', 'error');
+                return;
+            }
+
+            showStatus('⏳ Sending approval email...', 'info');
+
+            try {
+                const response = await emailjs.send(
+                    'service_hflkxkb',
+                    'template_m03y8pp',
+                    {
+                        to_email: email,
+                        to_name: 'Test Cadet',
+                        cadet_name: 'Test Cadet',
+                        regimental_no: 'TEST123',
+                        status: 'approved',
+                        decision_date: new Date().toLocaleDateString('en-IN')
+                    }
+                );
+
+                showStatus('✅ Approval email sent successfully! Check your inbox.', 'success');
+                console.log('Success:', response);
+            } catch (error) {
+                showStatus(`❌ Failed to send: ${error.text || error.message}`, 'error');
+                console.error('Error:', error);
+            }
+        }
+
+        async function testRejectionEmail() {
+            const email = document.getElementById('testEmail').value;
+            if (!email) {
+                showStatus('❌ Please enter an email address', 'error');
+                return;
+            }
+
+            showStatus('⏳ Sending rejection email...', 'info');
+
+            try {
+                const response = await emailjs.send(
+                    'service_hflkxkb',
+                    'template_fqva8at',
+                    {
+                        to_email: email,
+                        to_name: 'Test Cadet',
+                        cadet_name: 'Test Cadet',
+                        status: 'rejected',
+                        decision_date: new Date().toLocaleDateString('en-IN')
+                    }
+                );
+
+                showStatus('✅ Rejection email sent successfully! Check your inbox.', 'success');
+                console.log('Success:', response);
+            } catch (error) {
+                showStatus(`❌ Failed to send: ${error.text || error.message}`, 'error');
+                console.error('Error:', error);
+            }
+        }
+    </script>
+</body>
+</html>

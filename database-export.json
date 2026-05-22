@@ -1,0 +1,193 @@
+{
+  "enrollments": [
+    {
+      "id": "test-enroll-1773328829656",
+      "user_id": null,
+      "full_name": "Test Cadet",
+      "email": "test@example.com",
+      "phone": "1234567890",
+      "aadhaar_number": "123456789012",
+      "college_id": "TEST001",
+      "dob": "2000-01-01",
+      "gender": "male",
+      "blood_group": "O+",
+      "address": "Test Address",
+      "ncc_year": "1st Year",
+      "regimental_no": "TEST/001",
+      "documents": "{}",
+      "status": "pending",
+      "created_at": "2026-03-12 15:20:29",
+      "updated_at": "2026-03-12 15:20:29"
+    },
+    {
+      "id": "test-1773035031692",
+      "user_id": null,
+      "full_name": "Test Student",
+      "email": "test@student.edu",
+      "phone": "9876543210",
+      "aadhaar_number": "123456789012",
+      "college_id": "COL123",
+      "dob": "2005-01-15",
+      "gender": "male",
+      "blood_group": "O+",
+      "address": "123 Test Street, Test City",
+      "ncc_year": "1st Year",
+      "regimental_no": "REG1773035031692",
+      "documents": "{}",
+      "status": "approved",
+      "created_at": "2026-03-09 05:43:51",
+      "updated_at": "2026-03-12 14:40:31"
+    },
+    {
+      "id": "enroll-001",
+      "user_id": "user-002",
+      "full_name": "John Doe",
+      "email": "john@student.edu",
+      "phone": "9876543210",
+      "aadhaar_number": "123456789012",
+      "college_id": "COL2024001",
+      "dob": "2002-05-15",
+      "gender": "male",
+      "blood_group": "O+",
+      "address": "123 Main Street, Palghar, Maharashtra",
+      "ncc_year": "1st Year",
+      "regimental_no": "MH/2024/001",
+      "documents": "{\"photo\":\"photo1.jpg\",\"aadhaar_card\":\"aadhaar1.pdf\",\"passbook\":\"passbook1.pdf\",\"college_id_card\":\"college_id1.jpg\",\"certificate_10th\":\"10th_cert.pdf\",\"certificate_12th\":\"12th_cert.pdf\"}",
+      "status": "approved",
+      "created_at": "2026-03-08 19:19:26",
+      "updated_at": "2026-03-08 19:19:26"
+    },
+    {
+      "id": "enroll-002",
+      "user_id": "user-003",
+      "full_name": "Jane Smith",
+      "email": "jane@student.edu",
+      "phone": "9876543211",
+      "aadhaar_number": "123456789013",
+      "college_id": "COL2024002",
+      "dob": "2003-03-20",
+      "gender": "female",
+      "blood_group": "A+",
+      "address": "456 Park Avenue, Palghar, Maharashtra",
+      "ncc_year": "2nd Year",
+      "regimental_no": "MH/2024/002",
+      "documents": "{\"photo\":\"photo2.jpg\",\"aadhaar_card\":\"aadhaar2.pdf\",\"passbook\":\"passbook2.pdf\",\"college_id_card\":\"college_id2.jpg\",\"certificate_10th\":\"10th_cert2.pdf\",\"certificate_12th\":\"12th_cert2.pdf\"}",
+      "status": "approved",
+      "created_at": "2026-03-08 19:19:26",
+      "updated_at": "2026-03-09 10:07:13"
+    },
+    {
+      "id": "enroll-003",
+      "user_id": null,
+      "full_name": "Rahul Kumar",
+      "email": "rahul@student.edu",
+      "phone": "9876543212",
+      "aadhaar_number": "123456789014",
+      "college_id": "COL2024003",
+      "dob": "2001-11-10",
+      "gender": "male",
+      "blood_group": "B+",
+      "address": "789 College Road, Palghar, Maharashtra",
+      "ncc_year": "3rd Year",
+      "regimental_no": "MH/2024/003",
+      "documents": "{\"photo\":\"photo3.jpg\",\"aadhaar_card\":\"aadhaar3.pdf\",\"passbook\":\"passbook3.pdf\",\"college_id_card\":\"college_id3.jpg\",\"certificate_10th\":\"10th_cert3.pdf\",\"certificate_12th\":\"12th_cert3.pdf\"}",
+      "status": "rejected",
+      "created_at": "2026-03-08 19:19:26",
+      "updated_at": "2026-03-08 19:19:26"
+    }
+  ],
+  "users": [
+    {
+      "id": "test-user-1773328829688",
+      "email": "testuser@example.com",
+      "full_name": "Test User",
+      "role": "user",
+      "created_at": "2026-03-12 15:20:29"
+    },
+    {
+      "id": "user-001",
+      "email": "admin@ncc.edu",
+      "full_name": "Admin User",
+      "role": "admin",
+      "created_at": "2026-03-08 19:19:26"
+    },
+    {
+      "id": "user-002",
+      "email": "john@student.edu",
+      "full_name": "John Doe",
+      "role": "user",
+      "created_at": "2026-03-08 19:19:26"
+    },
+    {
+      "id": "user-003",
+      "email": "jane@student.edu",
+      "full_name": "Jane Smith",
+      "role": "user",
+      "created_at": "2026-03-08 19:19:26"
+    }
+  ],
+  "attendance": [
+    {
+      "id": 6,
+      "date": "2026-03-12",
+      "cadet_id": "test-cadet-1773328829706",
+      "full_name": "Test Cadet Attendance",
+      "regimental_no": "TEST/ATT/001",
+      "ncc_year": "2nd Year",
+      "status": "Present",
+      "created_at": "2026-03-12 15:20:29"
+    },
+    {
+      "id": 5,
+      "date": "2024-03-02",
+      "cadet_id": "enroll-002",
+      "full_name": "Jane Smith",
+      "regimental_no": "MH/2024/002",
+      "ncc_year": "2nd Year",
+      "status": "Absent",
+      "created_at": "2026-03-08 19:19:26"
+    },
+    {
+      "id": 4,
+      "date": "2024-03-02",
+      "cadet_id": "enroll-001",
+      "full_name": "John Doe",
+      "regimental_no": "MH/2024/001",
+      "ncc_year": "1st Year",
+      "status": "Present",
+      "created_at": "2026-03-08 19:19:26"
+    },
+    {
+      "id": 3,
+      "date": "2024-03-01",
+      "cadet_id": "enroll-003",
+      "full_name": "Rahul Kumar",
+      "regimental_no": "MH/2024/003",
+      "ncc_year": "3rd Year",
+      "status": "Absent",
+      "created_at": "2026-03-08 19:19:26"
+    },
+    {
+      "id": 2,
+      "date": "2024-03-01",
+      "cadet_id": "enroll-002",
+      "full_name": "Jane Smith",
+      "regimental_no": "MH/2024/002",
+      "ncc_year": "2nd Year",
+      "status": "Present",
+      "created_at": "2026-03-08 19:19:26"
+    },
+    {
+      "id": 1,
+      "date": "2024-03-01",
+      "cadet_id": "enroll-001",
+      "full_name": "John Doe",
+      "regimental_no": "MH/2024/001",
+      "ncc_year": "1st Year",
+      "status": "Present",
+      "created_at": "2026-03-08 19:19:26"
+    }
+  ],
+  "exported_at": "2026-03-12T15:47:37.999Z",
+  "total_records": 15
+}

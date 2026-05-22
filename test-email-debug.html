@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmailJS Debug Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #333; }
+        .config { background: #f0f0f0; padding: 15px; border-radius: 5px; margin: 20px 0; }
+        .config-item { margin: 10px 0; font-family: monospace; }
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover { background: #45a049; }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        .log {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+        .error { color: #ff6b6b; }
+        .success { color: #4dff88; }
+        .info { color: #4fc3f7; }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 EmailJS Debug Test</h1>
+        
+        <div class="config">
+            <h3>Configuration Status</h3>
+            <div class="config-item">Service ID: <span id="serviceId">Loading...</span></div>
+            <div class="config-item">User ID: <span id="userId">Loading...</span></div>
+            <div class="config-item">Confirmation Template: <span id="confirmTemplate">Loading...</span></div>
+        </div>
+
+        <div>
+            <label>Test Email Address:</label>
+            <input type="email" id="testEmail" placeholder="your-email@example.com" value="">
+        </div>
+
+        <button onclick="testEmailJS()">Test Send Email</button>
+        <button onclick="clearLog()">Clear Log</button>
+
+        <div class="log" id="log"></div>
+    </div>
+
+    <script>
+        const CONFIG = {
+            serviceId: 'service_hflkxkb',
+            userId: 'lIhnidZwid7gdhvaO',
+            confirmTemplate: 'template_confirmation'
+        };
+
+        document.getElementById('serviceId').textContent = CONFIG.serviceId;
+        document.getElementById('userId').textContent = CONFIG.userId;
+        document.getElementById('confirmTemplate').textContent = CONFIG.confirmTemplate;
+
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('log');
+            const time = new Date().toLocaleTimeString();
+            const className = type === 'error' ? 'error' : type === 'success' ? 'success' : 'info';
+            logDiv.innerHTML += `<div class="${className}">[${time}] ${message}</div>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+            console.log(message);
+        }
+
+        function clearLog() {
+            document.getElementById('log').innerHTML = '';
+        }
+
+        // Initialize EmailJS
+        log('Initializing EmailJS...', 'info');
+        try {
+            emailjs.init(CONFIG.userId);
+            log('✅ EmailJS initialized successfully', 'success');
+        } catch (error) {
+            log('❌ Failed to initialize EmailJS: ' + error.message, 'error');
+        }
+
+        async function testEmailJS() {
+            const testEmail = document.getElementById('testEmail').value;
+            
+            if (!testEmail) {
+                log('❌ Please enter an email address', 'error');
+                return;
+            }
+
+            log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'info');
+            log('🚀 Starting email test...', 'info');
+            log('To: ' + testEmail, 'info');
+
+            const templateParams = {
+                to_email: testEmail,
+                to_name: 'Test User',
+                cadet_name: 'Test User',
+                enrollment_id: 'TEST-' + Math.random().toString(36).substr(2, 9).toUpperCase(),
+                ncc_year: '1st Year',
+                submission_date: new Date().toLocaleDateString('en-IN', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                })
+            };
+
+            log('Template Parameters:', 'info');
+            log(JSON.stringify(templateParams, null, 2), 'info');
+
+            try {
+                log('📤 Sending email via EmailJS...', 'info');
+                
+                const response = await emailjs.send(
+                    CONFIG.serviceId,
+                    CONFIG.confirmTemplate,
+                    templateParams,
+                    CONFIG.userId
+                );
+
+                log('✅ SUCCESS! Email sent', 'success');
+                log('Response: ' + JSON.stringify(response), 'success');
+                log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'success');
+                alert('✅ Email sent successfully! Check your inbox.');
+
+            } catch (error) {
+                log('❌ FAILED to send email', 'error');
+                log('Error Type: ' + error.name, 'error');
+                log('Error Message: ' + (error.text || error.message), 'error');
+                log('Error Status: ' + error.status, 'error');
+                log('Full Error: ' + JSON.stringify(error), 'error');
+                log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'error');
+                
+                // Provide specific troubleshooting
+                if (error.status === 404) {
+                    log('⚠️ Template not found! Create template_confirmation in EmailJS dashboard', 'error');
+                } else if (error.status === 401 || error.status === 403) {
+                    log('⚠️ Authentication failed! Check your User ID', 'error');
+                } else if (error.text && error.text.includes('template')) {
+                    log('⚠️ Template issue! Verify template ID and variables', 'error');
+                }
+                
+                alert('❌ Failed to send email. Check the log for details.');
+            }
+        }
+
+        log('Ready to test! Enter your email and click "Test Send Email"', 'success');
+    </script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCC Unit Portal - Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'ncc-red': '#D91E1E',
+                        'ncc-navy': '#000080',
+                        'ncc-skyblue': '#87CEEB',
+                        'ncc-green': '#2E7D32',
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                        'blob': 'blob 10s infinite',
+                        'pulse-slow': 'pulseSlow 8s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        blob: {
+                            '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' }
+                        },
+                        pulseSlow: {
+                            '0%, 100%': { opacity: '0.3', transform: 'scale(1)' },
+                            '50%': { opacity: '0.5', transform: 'scale(1.1)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+        .title-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(217, 30, 30, 0.5);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(217, 30, 30, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-950 via-ncc-navy/20 to-black min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+    
+    <!-- Animated Background -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <!-- Floating Orbs -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-ncc-red/20 rounded-full blur-[128px] animate-blob"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-ncc-skyblue/20 rounded-full blur-[128px] animate-blob" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-r from-ncc-green/10 via-transparent to-ncc-red/10 rounded-full blur-[100px] animate-pulse-slow"></div>
+        
+        <!-- Grid Pattern -->
+        <div class="absolute inset-0 opacity-[0.02]" 
+             style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 50px 50px;">
+        </div>
+        
+        <!-- Particles -->
+        <div id="particles" class="absolute top-0 left-0 w-full h-full"></div>
+    </div>
+
+    <!-- Main Card -->
+    <div class="relative z-10 w-full max-w-md animate-fade-in-up">
+        <!-- Glassmorphism Card -->
+        <div class="backdrop-blur-xl bg-white/5 border border-white/10 rounded-3xl shadow-2xl overflow-hidden">
+            
+            <!-- Header Tabs -->
+            <div class="flex relative bg-black/20">
+                <div id="slide-bg" class="absolute top-0 h-full w-1/2 bg-gradient-to-r from-ncc-red/20 to-ncc-red/10 transition-all duration-500 ease-in-out"></div>
+                
+                <button onclick="showLogin()" id="login-tab" class="flex-1 py-4 text-sm font-bold uppercase tracking-wider transition-all duration-300 relative z-10 text-white">
+                    Login
+                </button>
+                <button onclick="showRegister()" id="register-tab" class="flex-1 py-4 text-sm font-bold uppercase tracking-wider transition-all duration-300 relative z-10 text-slate-400 hover:text-white">
+                    Register
+                </button>
+            </div>
+
+            <!-- Forms Container -->
+            <div class="p-8 relative">
+                <!-- NCC Emblem Glow -->
+                <div class="absolute -top-16 left-1/2 transform -translate-x-1/2 w-32 h-32 bg-ncc-green/10 rounded-full blur-[64px] pointer-events-none"></div>
+                
+                <!-- Login Form -->
+                <form id="login-form" class="space-y-5 transition-all duration-500" onsubmit="handleLogin(event)">
+                    
+                    <!-- Email Field -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-300 uppercase tracking-wider">Email</label>
+                        <div class="relative group">
+                            <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-ncc-skyblue transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                            <input type="email" required class="w-full pl-12 pr-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-ncc-skyblue focus:ring-2 focus:ring-ncc-skyblue/20 transition-all" placeholder="Enter your email">
+                        </div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-300 uppercase tracking-wider">Password</label>
+                        <div class="relative group">
+                            <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-ncc-skyblue transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                            </svg>
+                            <input type="password" id="login-password" required class="w-full pl-12 pr-12 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-ncc-skyblue focus:ring-2 focus:ring-ncc-skyblue/20 transition-all" placeholder="Enter your password">
+                            <button type="button" onclick="togglePassword('login-password')" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition-colors">
+                                <svg id="login-eye" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Remember Me & Forgot Password -->
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center space-x-2 cursor-pointer group">
+                            <input type="checkbox" class="w-4 h-4 rounded border-white/20 bg-white/5 text-ncc-red focus:ring-ncc-red/50 focus:ring-offset-0 cursor-pointer">
+                            <span class="text-sm text-slate-300 group-hover:text-white transition-colors">Remember me</span>
+                        </label>
+                        <button type="button" class="text-sm text-ncc-skyblue hover:text-ncc-skyblue/80 transition-colors font-medium">
+                            Forgot Password?
+                        </button>
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-ncc-red to-ncc-red/80 text-white font-black uppercase tracking-wider rounded-xl shadow-lg shadow-ncc-red/30 hover:shadow-ncc-red/50 transform hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+                        <span class="relative">Login to Dashboard</span>
+                    </button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="space-y-5 transition-all duration-500 hidden" onsubmit="handleRegister(event)">
+                    
+                    <!-- Full Name -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-300 uppercase tracking-wider">Full Name</label>
+                        <div class="relative group">
+                            <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-ncc-skyblue transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                            </svg>
+                            <input type="text" required class="w-full pl-12 pr-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-ncc-skyblue focus:ring-2 focus:ring-ncc-skyblue/20 transition-all" placeholder="Enter your full name">
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-300 uppercase tracking-wider">Email</label>
+                        <div class="relative group">
+                            <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-ncc-skyblue transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                            <input type="email" required class="w-full pl-12 pr-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-ncc-skyblue focus:ring-2 focus:ring-ncc-skyblue/20 transition-all" placeholder="Enter your email">
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-300 uppercase tracking-wider">Password</label>
+                        <div class="relative group">
+                            <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-ncc-skyblue transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                            </svg>
+                            <input type="password" id="register-password" required class="w-full pl-12 pr-12 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-ncc-skyblue focus:ring-2 focus:ring-ncc-skyblue/20 transition-all" placeholder="Create a password">
+                            <button type="button" onclick="togglePassword('register-password')" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition-colors">
+                                <svg id="register-eye" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-300 uppercase tracking-wider">Confirm Password</label>
+                        <div class="relative group">
+                            <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-ncc-skyblue transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                            </svg>
+                            <input type="password" id="confirm-password" required class="w-full pl-12 pr-12 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-ncc-skyblue focus:ring-2 focus:ring-ncc-skyblue/20 transition-all" placeholder="Re-enter password">
+                        </div>
+                    </div>
+
+                    <!-- Role Dropdown -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-300 uppercase tracking-wider">Role</label>
+                        <div class="relative group">
+                            <select class="w-full pl-4 pr-12 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white appearance-none focus:outline-none focus:border-ncc-skyblue focus:ring-2 focus:ring-ncc-skyblue/20 transition-all cursor-pointer">
+                                <option value="cadet" class="bg-slate-900">Cadet</option>
+                                <option value="fresher" class="bg-slate-900">Fresher</option>
+                                <option value="officer" class="bg-slate-900">Officer</option>
+                                <option value="admin" class="bg-slate-900">Admin</option>
+                            </select>
+                            <svg class="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Register Button -->
+                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-ncc-green to-ncc-green/80 text-white font-black uppercase tracking-wider rounded-xl shadow-lg shadow-ncc-green/30 hover:shadow-ncc-green/50 transform hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+                        <span class="relative">Join NCC Unit</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer Text -->
+        <p class="text-center text-slate-400 text-xs mt-6 animate-fade-in">
+            © 2024 SD Palghar NCC Unit. All rights reserved.
+        </p>
+    </div>
+
+    <script>
+        // Create particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'absolute w-1 h-1 bg-white/20 rounded-full animate-pulse';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            particle.style.animationDuration = (3 + Math.random() * 4) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Tab switching
+        function showLogin() {
+            document.getElementById('login-form').classList.remove('hidden');
+            document.getElementById('login-form').classList.add('opacity-100', 'translate-x-0');
+            document.getElementById('register-form').classList.add('hidden');
+            document.getElementById('login-tab').classList.add('text-white');
+            document.getElementById('login-tab').classList.remove('text-slate-400');
+            document.getElementById('register-tab').classList.remove('text-white');
+            document.getElementById('register-tab').classList.add('text-slate-400');
+            document.getElementById('slide-bg').classList.remove('left-1/2');
+            document.getElementById('slide-bg').classList.add('left-0');
+        }
+
+        function showRegister() {
+            document.getElementById('register-form').classList.remove('hidden');
+            document.getElementById('register-form').classList.add('opacity-100', 'translate-x-0');
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('register-tab').classList.add('text-white');
+            document.getElementById('register-tab').classList.remove('text-slate-400');
+            document.getElementById('login-tab').classList.remove('text-white');
+            document.getElementById('login-tab').classList.add('text-slate-400');
+            document.getElementById('slide-bg').classList.remove('left-0');
+            document.getElementById('slide-bg').classList.add('left-1/2');
+        }
+
+        // Toggle password visibility
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const eyeIcon = document.getElementById(inputId.replace('-password', '-eye'));
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                eyeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>';
+            } else {
+                input.type = 'password';
+                eyeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>';
+            }
+        }
+
+        // Form handlers
+        function handleLogin(e) {
+            e.preventDefault();
+            alert('Login functionality will be implemented soon!');
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            alert('Registration functionality will be implemented soon!');
+        }
+    </script>
+</body>
+</html>
